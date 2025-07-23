@@ -13,8 +13,10 @@ function(filter_files_by_strings files_list strings_list)
     # Обрабатываем каждый файл
     foreach(file_path IN LISTS cmake_files_list)
         get_filename_component(filename ${file_path} NAME)
-        string(REGEX REPLACE ".*hal_(.*)\\.c" "\\1" module_name ${filename})
-        string(FIND ${filename} "hal.c" main )
+
+        # Попробуем извлечь модуль вида hal_xxx или ll_xxx
+        string(REGEX REPLACE ".*_(hal|ll)_(.*)\\.c" "\\2" module_name ${filename})
+        string(FIND ${filename} "hal.c" main)
         if(NOT main EQUAL -1)
             list(APPEND HAL_SOURCE_LIST ${file_path})
         endif ()
